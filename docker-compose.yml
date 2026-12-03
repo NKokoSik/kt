@@ -1,0 +1,16 @@
+services:
+  database:
+    image: postgres:16
+    container_name: easy_tasks_database
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: easy_tasks
+    ports:
+      - "5433:5432"
+    volumes:
+      - easy_tasks_data:/var/lib/postgresql/data
+
+volumes:
+  easy_tasks_data:
